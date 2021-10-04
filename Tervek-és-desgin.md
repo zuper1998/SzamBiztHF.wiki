@@ -1,1 +1,33 @@
-Welcome to the SzamBiztHF wiki!
+# Követelmények
+
+## Funkcionális követelmények
+
+A project célja a félévsorán, egy olyan elosztott rendszer elkészítése, amelyben a felhasználók egy android applikáción keresztül tudnak feltölteni CAFF fájlokat, illetve megnézni, és kommentelni más felhasználóé alatt. A felhasználóknak továbbá lehetősége (és kötelező) van saját fiókot létrehozni, így meg tudja tekinteni korábbi fájljait és kommentjeit is. 
+
+## Biztonsági követelmények és célok
+
+A tervezés során a CIA és az AAA biztonsági követelményeket követtük.
+
+### Bizalmasság 
+
+A felhasználók csak saját adataikat tudják megtekinteni (CAFF fájlok megosztottak), illetve az adminisztrátoroknak van adatok megtekintésére lehetőségük. 
+
+### Integritás 
+
+A felhasználók csak saját adataikat és kommentjeiket tudják módosítani, továbbá az adminisztrátornak van még erre lehetősége (akár felhasználói adatokat is). 
+ 
+### Elérhetőség 
+ 
+A felhasználók időtől függetlenül elérhetik a saját maguk, illetve mások által feltöltött CAFF fájlokat és azok kommentjeit. A felhasználók huzamosabb ideig történő inaktivitás után ki lesznek jelentkeztetve. 
+ 
+### Autentikáció 
+ 
+A felhasználóknak a funkciók használata előtt kötelezően be kell jelentkeznie. Csak akkor tudja használatba venni a rendszer funkcióit, ha a megfelelő adatokat adta meg a bejelentkezéshez. Az első használat előtt szükséges egy felhasználói fiók létrehozása. 
+
+### Autorizáció
+ 
+A felhasználók csak azokat a funkciókat érhetik el, amelyet a saját szerepkörük megenged (felhasználó esetében lásd: Use case I). Az adminisztrátori szerepkör minden funkciót elérhetővé tesz. 
+
+### Auditálás 
+
+A felhasználók tevekénységet naplózni kell. 
