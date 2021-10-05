@@ -4,15 +4,15 @@
 
 A project célja a félévsorán, egy olyan elosztott rendszer elkészítése, amelyben a felhasználók egy android applikáción keresztül tudnak feltölteni CAFF fájlokat, illetve megnézni, és kommentelni más felhasználóé alatt. A felhasználóknak továbbá lehetősége (és kötelező) van saját fiókot létrehozni, így meg tudja tekinteni korábbi fájljait és kommentjeit is. 
 
-# Use-case
+## Use-case
 
 Az különböző felhasználó típusokhoz tartozó elérhető funkciókat az alábbi use-case diagrammok szemléltetik:
 
-# Felhasználó:
+### Felhasználó:
 
 [user use-case]
 
-# Admin:
+### Admin:
 
 [admin use-case]
 
