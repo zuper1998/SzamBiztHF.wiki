@@ -10,11 +10,11 @@ Az különböző felhasználó típusokhoz tartozó elérhető funkciókat az al
 
 ### Felhasználó:
 
-[user use-case]
+![user usecase](https://media.discordapp.net/attachments/894619109004816386/895038690324250654/unknown.png)
 
 ### Admin:
 
-[admin use-case]
+![admin usecase](https://media.discordapp.net/attachments/894619109004816386/895038692157173801/unknown.png)
 
 ## Biztonsági követelmények és célok
 
@@ -46,11 +46,11 @@ A felhasználók tevekénységet naplózni kell.
 
 ### Rendszer és környezete
 
-[rendszer környezet ábra]
+![rendszer kornyezet](https://media.discordapp.net/attachments/894619109004816386/895038693138632724/unknown.png)
 
 ## Threat assessment
 
-[adatfolyam ábra]
+![teljes kornyezet](https://cdn.discordapp.com/attachments/894619109004816386/895040146087489636/DataFlow.drawio.png)
 
 ## rendszer struktúra
 
