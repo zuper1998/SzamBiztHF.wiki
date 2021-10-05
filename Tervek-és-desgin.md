@@ -48,12 +48,12 @@ A felhasználók tevekénységet naplózni kell.
 
 [rendszer környezet ábra]
 
-### Threat assessment
+## Threat assessment
 
 [adatfolyam ábra]
 
-### rendszer struktúra
+## rendszer struktúra
 
-### misUse-case
+## misUse-case
 
-### szekvencia diagrammok
+## szekvencia diagrammok
