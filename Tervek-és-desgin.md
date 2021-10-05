@@ -4,6 +4,18 @@
 
 A project célja a félévsorán, egy olyan elosztott rendszer elkészítése, amelyben a felhasználók egy android applikáción keresztül tudnak feltölteni CAFF fájlokat, illetve megnézni, és kommentelni más felhasználóé alatt. A felhasználóknak továbbá lehetősége (és kötelező) van saját fiókot létrehozni, így meg tudja tekinteni korábbi fájljait és kommentjeit is. 
 
+# Use-case
+
+Az különböző felhasználó típusokhoz tartozó elérhető funkciókat az alábbi use-case diagrammok szemléltetik:
+
+# Felhasználó:
+
+[user use-case]
+
+# Admin:
+
+[admin use-case]
+
 ## Biztonsági követelmények és célok
 
 A tervezés során a CIA és az AAA biztonsági követelményeket követtük.
@@ -31,3 +43,17 @@ A felhasználók csak azokat a funkciókat érhetik el, amelyet a saját szerepk
 ### Auditálás 
 
 A felhasználók tevekénységet naplózni kell. 
+
+## Rendszer és környezete
+
+[rendszer környezet ábra]
+
+### Threat assessment
+
+[adatfolyam ábra]
+
+### rendszer struktúra
+
+### misUse-case
+
+### szekvencia diagrammok
