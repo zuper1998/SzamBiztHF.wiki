@@ -10,9 +10,13 @@ Az különböző felhasználó típusokhoz tartozó elérhető funkciókat az al
 
 ### Felhasználó:
 
+A felhasználónak bejelentkezés után lehetősége van CAFF fájlok feltöltésére, azok keresésére, azok letöltésére, és kommentelésére. Ahhoz hogy sikeresen be tudjon jelentkezni szüksége van egy felhasználói fiókra, ezt a regisztrációval tudja elérni.
+ 
 ![user usecase](https://media.discordapp.net/attachments/894619109004816386/895038690324250654/unknown.png)
 
 ### Admin:
+
+Az admin felhasználónak hasonlóan az egyszerű felhasználókhoz be tud jelentkezni és be is kell jelentkeznie ahhoz hogy elérhessen a neki biztosított funkciókat. Ilyen funkciók mint a CAFF manage-ment hasonlóan, a felhasználóhoz. Továbbá képes a regisztrált felhasználók adatainak módosítására és azoknak a törlésére [SURE?].
 
 ![admin usecase](https://media.discordapp.net/attachments/894619109004816386/895038692157173801/unknown.png)
 
@@ -46,9 +50,13 @@ A felhasználók tevekénységet naplózni kell.
 
 ### Rendszer és környezete
 
+A rendszerünk két fő belső komponensből áll, az egyik az adatbázis, ahol a perzisztensen tárolandó adatok foglalnak helyet (parse-olt CAFF-ok, user adatok, kommentek). A másik a webszerver, ami a felhasználói és admin kéréseket szolgál ki, megvalósítja az üzleti logikát és kezeli az adatbázishoz fordulást. A rendszer környezetében továbbá megtalálhatóak a felhasználók és az adminisztrátorok, akik a megbízhatósági határon kívül helyezkednek el. Természetesen a működéshez a webszervernek fogadnia és válaszolnia kell a felhasználóknak (kétirányú kommunikáció) így fel kell legyen készülve a támadásokra.   
+
 ![rendszer kornyezet](https://media.discordapp.net/attachments/894619109004816386/895038693138632724/unknown.png)
 
 ## Threat assessment
+
+A rendszerünk két külső felhasználói android applikációja a működés során kéréseket küld a Webszervernek. Az alábbi ábrán a Webszerver az implementációban a kontroller osztályoknak felel meg. Itt lesznek definiálva az egyes backend végpontok amik a kérések kiszolgálásáért és az üzleti logika megvalósításáért felelősek. Minden hívás feldolgozása előtt a a kérésről eldöntésre kerül a _Autentikációs komponens_ által hogy az adott hívónak van-e jogosultsága az adott funkció eléréséhez. Abban az esetben ha igen a kiszolgálás végbe mehet. Abban az esetben ha a funkció adatbázis olvasási vagy írási műveletet von magával akkor a szerver az adott erőforrás kezelőhöz (repository) fordul. Ilyen kezelők végzik az adatbázisokkal kapcsolatos műveleteket. Az adatok elérése előtt viszont az autentikált felhasználóról el kell dönteni hogy van-e joga az elérendő adatok használatára, ezt a _Hozzáférés védelmi komponens_ dönti el. Ha ezen az ellenőrzésen is sikeresen átesett egy felhasználó, akkor teljesülhet kérése, ennek a végbemenetelét a naplózási komponensnek továbbá regisztrálnia is kell (itt a pontos idő szükséges).         
 
 ![teljes kornyezet](https://cdn.discordapp.com/attachments/894619109004816386/895040146087489636/DataFlow.drawio.png)
 
