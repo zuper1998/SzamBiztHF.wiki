@@ -12,13 +12,13 @@ Az különböző felhasználó típusokhoz tartozó elérhető funkciókat az al
 
 A felhasználónak bejelentkezés után lehetősége van CAFF fájlok feltöltésére, azok keresésére, azok letöltésére, és kommentelésére. Ahhoz hogy sikeresen be tudjon jelentkezni szüksége van egy felhasználói fiókra, ezt a regisztrációval tudja elérni.
  
-![user_user_case](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/User.png)
+![user_user_case](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/UseCaseUser.drawio.png)
 
 ### Admin:
 
 Az admin felhasználónak hasonlóan az egyszerű felhasználókhoz be tud jelentkezni és be is kell jelentkeznie ahhoz hogy elérhessen a neki biztosított funkciókat. Ilyen funkciók mint a CAFF manage-ment hasonlóan, a felhasználóhoz. Továbbá képes a regisztrált felhasználók adatainak módosítására és azoknak a törlésére [SURE?].
 
-![admin_use_case](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/admin.png)
+![admin_use_case](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/UseCaseAdmin.drawio.png)
 
 ## Biztonsági követelmények és célok
 
@@ -52,7 +52,7 @@ A felhasználók tevekénységet naplózni kell.
 
 A rendszerünk két fő belső komponensből áll, az egyik az adatbázis, ahol a perzisztensen tárolandó adatok foglalnak helyet (parse-olt CAFF-ok, user adatok, kommentek). A másik a webszerver, ami a felhasználói és admin kéréseket szolgál ki, megvalósítja az üzleti logikát és kezeli az adatbázishoz fordulást. A rendszer környezetében továbbá megtalálhatóak a felhasználók és az adminisztrátorok, akik a megbízhatósági határon kívül helyezkednek el. Természetesen a működéshez a webszervernek fogadnia és válaszolnia kell a felhasználóknak (kétirányú kommunikáció) így fel kell legyen készülve a támadásokra.   
 
-![rendszer kornyezet](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/kornyezet.png)
+![rendszer kornyezet](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/kornyezetidiagram.drawio.png)
 
 ## Threat assessment
 
