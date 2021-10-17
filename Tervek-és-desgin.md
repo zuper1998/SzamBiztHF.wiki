@@ -10,7 +10,7 @@ Az különböző felhasználó típusokhoz tartozó elérhető funkciókat az al
 
 ### Felhasználó:
 
-A felhasználónak bejelentkezés után lehetősége van CAFF fájlok feltöltésére, azok keresésére, azok letöltésére, és kommentelésére. Ahhoz, hogy sikeresen be tudjon jelentkezni szüksége van, egy felhasználói fiókra, ezt a regisztrációval tudja elérni.
+A felhasználónak bejelentkezés után lehetősége van CAFF fájlok feltöltésére, azok keresésére, azok letöltésére, és kommentelésére. Ahhoz, hogy sikeresen be tudjon jelentkezni szüksége van, egy felhasználói fiókra, ezt a regisztrációval tudja elérni. Továbbá bejelentkezés után van lehetősége saját adatainak módosítására.
  
 ![user_user_case](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/UseCaseUser.drawio.png)
 
@@ -84,19 +84,19 @@ A másik ilyen gyakran előforduló diagram a user adatokhoz való fordulás. H�
 
 ![GetUser](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/Sequence%20Diagrams/user_auth.drawio.png)
 
-A felhasználás első lépése a regisztráció, ekkor a userek megadják az adataikat majd a megfelelő endpoint-ot hívva azokat átadva a webserver controller-e átadja a kapott értékeket a repositorynak hogy az elvégezze a mentési lépéseket. Sikeresség esetén a logger elkészíti ennek megfelelőnen a szükséges logokat is.
+A felhasználás első lépése a regisztráció, ekkor a userek megadják az adataikat majd a megfelelő endpoint-ot hívva azokat átadva a webserver controller-e átadja a kapott értékeket a repositorynak hogy az elvégezze a mentési lépéseket. Sikeresség esetén a logger elkészíti ennek megfelelően a szükséges logokat is.
 
 ![SignUp](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/Sequence%20Diagrams/user_call_register.png)
 
-Hasonlóan a regisztrációhoz a felhasználóknak meg kell adni a bejelentkezéshez szükséges adataikat, a megfelelő endpointhoz. Ekkor a webszerver controller meghívja az adatbázist kezelő repository-t hogy keresse meg a usert a megadott adatok alapján, abban az esetben ha megfelelő adatokat adott meg a user, akkor az autentikációs komponens generálni fog a felhasználónak egy tokent amit majd vissza is ad a webszerver, hogy azonosítsa később is saját magát.  
+Hasonlóan a regisztrációhoz a felhasználóknak, meg kell adni a bejelentkezéshez szükséges adataikat, a megfelelő endpointhoz. Ekkor a webszerver controller meghívja az adatbázist kezelő repository-t, hogy keresse meg a usert a megadott adatok alapján, abban az esetben ha megfelelő adatokat adott meg a user, akkor az autentikációs komponens generálni fog a felhasználónak egy tokent amit majd vissza is ad a webszerver, hogy azonosítsa később is saját magát.  
 
 ![Login](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/Sequence%20Diagrams/user_call_login.png)
 
-Adminként felhasználó törlés, illetve adatok módosítása a következő képen alakul. A hívás után a szerver először ellenőrzi a megadott token alapján az autentikációs komponenssel hogy van e joga a hívónak az adott függvény híváshoz, ha van akkor ezt logoljuk és folytatódik a hívás futtatása. Ezután lekérődik az adott felhasználó. (Admin esetén lehet törölni és módosítani is hasonlóképpen). Majd logolásra kerül az adott esemény.   
+Adminként felhasználó törlés, illetve adatok módosítása a következő képpen alakul. A hívás után a szerver először ellenőrzi a megadott token alapján az autentikációs komponenssel, hogy van e joga a hívónak az adott függvény híváshoz, ha van akkor ezt logoljuk és folytatódik a hívás futtatása. Admin esetén lehet törölni és módosítani is szabadon. Ezzel ellentétben a sima usernek először át kell esnie egy ellenőrzésen a _hozzáférési komponens_ álltal hogy csak a saját adatait tudja módosítani. Abban az esetben ha a usernek ehhez nincs jogosutsága egyszerűen visszatér a függvény bármilyen esemény végrehajtása nélkül, majd logolásra kerül az adott esemény.   
 
 ![UpdateUser](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/Sequence%20Diagrams/user_call_editOrRemoveUser.drawio.png)
 
-A CAFF fájlok kezelésének folyamata mind módosítás, hozzáadás, letöltés vagy törlés esetén. A felhasználók az eddigieknek megfelelően autentikálják magukat, és siker esetén férnek hozzá magához a funkcióhoz. A funkció maga a CAFF repositoryhoz fordul az elvégezendő feladatokkal (ha hozzáfér, szükség esetén hozzárendeli az adott időt is.). Siker esetén az elvégzett folyamatok logolásra kerülnek. 
+A CAFF fájlok kezelésének folyamata mind módosítás(admin), hozzáadás, letöltés vagy törlés(admin) esetén. A felhasználók az eddigieknek megfelelően autentikálják magukat, és siker esetén férnek hozzá magához a funkcióhoz. A funkció maga a CAFF repositoryhoz fordul az elvégezendő feladatokkal (ha hozzáfér, szükség esetén hozzárendeli az adott időt is.). Siker esetén az elvégzett folyamatok logolásra kerülnek. 
 
 ![CAFFManagement](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/Sequence%20Diagrams/user_call_uploadAndDownloadv4.drawio.png)
 
