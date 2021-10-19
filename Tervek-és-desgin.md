@@ -96,7 +96,7 @@ Adminként felhasználó törlés, illetve adatok módosítása a következő k�
 
 ![UpdateUser](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/Sequence%20Diagrams/user_call_editOrRemoveUser.drawio.png)
 
-A CAFF fájlok kezelésének folyamata mind módosítás(admin), hozzáadás, letöltés vagy törlés(admin) esetén. A felhasználók az eddigieknek megfelelően autentikálják magukat, és siker esetén férnek hozzá magához a funkcióhoz. A funkció maga a CAFF repositoryhoz fordul az elvégezendő feladatokkal (ha hozzáfér, szükség esetén hozzárendeli az adott időt is.). Siker esetén az elvégzett folyamatok logolásra kerülnek. 
+A CAFF fájlok kezelésének folyamata mind módosítás (admin), hozzáadás, letöltés vagy törlés (admin) esetén. A felhasználók az eddigieknek megfelelően autentikálják magukat, és sikeres autentikáció után férnek hozzá a funkciókhoz. A funkció maga a CAFF repositoryhoz fordul az elvégezendő feladatokkal (ha hozzáfér, szükség esetén hozzárendeli az adott időt is.). Siker esetén az elvégzett folyamatok logolásra kerülnek.
 
 ![CAFFManagement](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/Sequence%20Diagrams/user_call_uploadAndDownloadv4.drawio.png)
 
