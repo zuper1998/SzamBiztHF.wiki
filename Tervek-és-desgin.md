@@ -6,11 +6,11 @@ A project célja a félév során, egy olyan elosztott rendszer elkészítése, 
 
 ## Use-case
 
-Az különböző felhasználó típusokhoz tartozó elérhető funkciókat az alábbi use-case diagrammok szemléltetik:
+Jelenleg kétféle szerepkörű felhasználó létezik: alapjogokkal rendelkező felhasználó és adminisztrátor. Az különböző felhasználó típusokhoz tartozó elérhető funkciókat az alábbi use-case diagrammok szemléltetik:
 
 ### Felhasználó:
 
-A felhasználónak bejelentkezés után lehetősége van CAFF fájlok feltöltésére, azok keresésére, azok letöltésére, és kommentelésére. Ahhoz, hogy sikeresen be tudjon jelentkezni szüksége van, egy felhasználói fiókra, ezt a regisztrációval tudja elérni. Továbbá bejelentkezés után van lehetősége saját adatainak módosítására.
+A felhasználónak bejelentkezés után lehetősége van CAFF fájlok feltöltésére, azok keresésére, letöltésére, és kommentelésére. Ahhoz, hogy sikeresen be tudjon jelentkezni szüksége van egy felhasználói fiókra; ezt a regisztrációval tudja elérni. Továbbá bejelentkezés után lehetősége van saját adatainak módosítására is.
  
 ![user_user_case](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/UseCaseUser.drawio.png)
 
