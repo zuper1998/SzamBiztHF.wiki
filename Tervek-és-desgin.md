@@ -100,6 +100,6 @@ A CAFF fájlok kezelésének folyamata mind módosítás(admin), hozzáadás, le
 
 ![CAFFManagement](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/Sequence%20Diagrams/user_call_uploadAndDownloadv4.drawio.png)
 
-Kommentelés során autentikáció során ha létezik az adott CAFF, akkor a repository az adatbázison keresztül hozzáadja az adott kommentet az aktuális időponttal majd logolás után visszatér. 
+Kommentelésnél - autentikáció után - ha létezik az adott CAFF, akkor a repository a kezelőn keresztül hozzáadja az adott kommentet az aktuális időponttal az adatbázishoz, majd logolás után visszatér. 
  
 ![Comment](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/Sequence%20Diagrams/user_call_commentv2.drawio.png)
