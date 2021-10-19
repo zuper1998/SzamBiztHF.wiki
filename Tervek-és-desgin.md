@@ -16,7 +16,7 @@ A felhasználónak bejelentkezés után lehetősége van CAFF fájlok feltölté
 
 ### Admin:
 
-Az admin felhasználó bejelentkezés után rendelkezik minden olyan jogkörrel, számára elérhető minden olyan funkció, mint a felhasználó. Ezeken felül képes a regisztrált felhasználók adatainak módosítására és azoknak a törlésére, beleértve a mások által feltöltött CAFF fájlokat és kommenteket is.
+Az admin felhasználó bejelentkezés után rendelkezik minden olyan jogkörrel, mint a felhasználó. Ezeken felül képes a regisztrált felhasználók adatainak módosítására és azoknak a törlésére, beleértve a mások által feltöltött CAFF fájlokat és kommenteket is melyeket tud módosítani is.
 
 ![admin_use_case](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/UseCaseAdmin.drawio.png)
 
