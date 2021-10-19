@@ -2,7 +2,7 @@
 
 ## Funkcionális követelmények
 
-A project célja a félévsorán, egy olyan elosztott rendszer elkészítése, amelyben a felhasználók egy android applikáción keresztül tudnak feltölteni CAFF fájlokat, illetve megnézni, és kommentelni más felhasználóé alatt. A felhasználóknak továbbá lehetősége (és kötelező) van saját fiókot létrehozni, így meg tudja tekinteni korábbi fájljait és kommentjeit is. 
+A project célja a félév során, egy olyan elosztott rendszer elkészítése, amelyben a felhasználók egy android applikáción keresztül tudnak feltölteni, illetve megnézni CAFF fájlokat, és kommentelni más felhasználó által feltöltött fájlok alatt. A felhasználóknak továbbá lehetősége van (és kötelező) saját fiókot létrehoznia, így meg tudja tekinteni korábbi fájljait és kommentjeit is.
 
 ## Use-case
 
