@@ -26,11 +26,11 @@ A tervezés során a CIA és az AAA biztonsági követelményeket követtük.
 
 ### Bizalmasság 
 
-A felhasználók csak saját adataikat tudják megtekinteni (CAFF fájlok megosztottak), illetve az adminisztrátoroknak van adatok megtekintésére lehetőségük. 
+A felhasználók csak saját adataikat tudják megtekinteni (CAFF fájlok megosztottak), illetve az adminisztrátoroknak van más felhasználók adatainak megtekintésére lehetőségük. 
 
 ### Integritás 
 
-A felhasználók csak saját adataikat és kommentjeiket tudják módosítani, továbbá az adminisztrátornak van még erre lehetősége (akár felhasználói adatokat is). 
+A felhasználók csak saját adataikat és kommentjeiket tudják módosítani, kivétel az adminisztrátorok, akik más felhasználók adatait és kommentjeit is tudják módosítani.
  
 ### Elérhetőség 
  
