@@ -34,7 +34,7 @@ A felhasználók csak saját adataikat és kommentjeiket tudják módosítani, k
  
 ### Elérhetőség 
  
-A felhasználók időtől függetlenül elérhetik a saját maguk, illetve mások által feltöltött CAFF fájlokat és azok kommentjeit. A felhasználók huzamosabb ideig történő inaktivitás után ki lesznek jelentkeztetve. 
+A felhasználók időponttól és időkorláttól (kivétel hosszabb inaktivitás) függetlenül elérhetik a saját maguk, illetve mások által feltöltött CAFF fájlokat és azok kommentjeit. A felhasználók huzamosabb ideig történő inaktivitás után ki lesznek jelentkeztetve. 
  
 ### Autentikáció 
  
@@ -46,7 +46,7 @@ A felhasználók csak azokat a funkciókat érhetik el, amelyet a saját szerepk
 
 ### Auditálás 
 
-A felhasználók tevekénységet naplózni kell. 
+A felhasználók tevekénységét naplózza a rendszer. A naplóhoz az adminisztrátorok hozzáférnek a megfelelő felületen keresztül. 
 
 ### Rendszer és környezete
 
