@@ -112,31 +112,76 @@ Kommentelésnél - autentikáció után - ha létezik az adott CAFF, akkor a rep
 
 ## Funkcionális tesztek
 
+A leírásokban a "felhasználó" a nem adminisztrátor jogkörű felhasználókat jelenti.
+
 | Teszteset | Teszteset leírása | Elvárt kimenet |
 | ------------- | ------------- | ------------- |
 | Regisztráció létező adatokkal | Korábban regisztrált felhasználó megpróbál újra regisztrálni a korábbi adataival. | Failure |
-| Regisztrálatlan felhasználó  | Regisztrálatlan felhasználó megpróbál bejelentkezni. | Failure |
+| Admin regisztráció létező adatokkal | Korábban regisztrált adminisztrátor megpróbál újra regisztrálni a korábbi adataival. | Failure |
+| Regisztrálatlan felhasználó bejelentkezés | Regisztrálatlan felhasználó megpróbál bejelentkezni. | Failure |
+| Admin regisztrálatlan bejelentkezés | Regisztrálatlan adminisztrátor megpróbál bejelentkezni. | Failure |
 | Regisztráció | Regisztrálatlan felhasználó megpróbál regisztrálni megfelelő formátumú adatokkal. | Success |
-| Nem megfelelő regisztráció | Regisztrálatlan felhasználó megpróbál regisztrálni nem megfelelő formátumú adatokkal (pl. jelszó erősségigényeknek nem tesz eleget). | Success |
+| Admin regisztráció | Regisztrálatlan adminisztrátor megpróbál regisztrálni megfelelő formátumú adatokkal. | Success |
+| Nem megfelelő regisztráció | Regisztrálatlan felhasználó megpróbál regisztrálni nem megfelelő formátumú adatokkal (pl. jelszó erősségigényeknek nem tesz eleget). | Failure |
+| Admin nem megfelelő regisztráció | Regisztrálatlan adminisztrátor megpróbál regisztrálni nem megfelelő formátumú adatokkal (pl. jelszó erősségigényeknek nem tesz eleget). | Failure |
 | Bejelentkezés jó adatokkal | Regisztrált felhasználó a saját felhasználónevével és jelszavával próbál bejelentkezni. | Success |
+| Admin  bejelentkezés jó adatokkal | Regisztrált adminisztrátor a saját felhasználónevével és jelszavával próbál bejelentkezni. | Success |
 | Bejelentkezés rossz adatokkal | Regisztrált felhasználó rossz megadott adatokkal (pl. jelszó) próbál bejelentkezni. | Failure |
+| Admin bejelentkezés rossz adatokkal | Regisztrált adminisztrátor rossz megadott adatokkal (pl. jelszó) próbál bejelentkezni. | Failure |
 | Adatmódosítás | Bejelentkezett felhasználó megpróbálja módosítani a saját adatait. | Success |
+| Nem bejelentkezett adatmódosítás | Nem bejelentkezett felhasználó megpróbálja módosítani a saját adatait. | Failure |
 | CAFF feltöltés | Bejelentkezett felhasználó megpróbálja feltölteni egy új CAFF fájlt. | Success |
+| Nem bejelentkezett CAFF feltöltés | Nem bejelentkezett felhasználó megpróbálja feltölteni egy új CAFF fájlt. | Failure |
 | CAFF keresés | Bejelentkezett felhasználó megpróbál keresni a CAFF fájlok között. | Success |
-| CAFF letöltés | Bejelentkezett felhasználó megpróbál letölteni egy CAFF fájlt. | Success |
-| CAFF kommentelés | Bejelentkezett felhasználó megpróbál kommentelni egy CAFF fájlhoz. | Success |
+| Nem bejelentkezett CAFF keresés | Nem bejelentkezett felhasználó megpróbál keresni a CAFF fájlok között. | Failure |
+| CAFF letöltés | Bejelentkezett felhasználó megpróbál letölteni egy létező CAFF fájlt. | Success |
+| Nem bejelentkezett CAFF letöltés | Nem bejelentkezett felhasználó megpróbál letölteni egy létező CAFF fájlt. | Failure |
+| Nem létező CAFF letöltés | Bejelentkezett felhasználó megpróbál letölteni egy nem létező CAFF fájlt. | Failure |
+| CAFF kommentelés | Bejelentkezett felhasználó megpróbál kommentelni egy létező CAFF fájlhoz. | Success |
+| Nem bejelentkezett CAFF kommentelés | Nem bejelentkezett felhasználó megpróbál kommentelni egy létező CAFF fájlhoz. | Failure |
+| Nem létező CAFF kommentelés | Bejelentkezett felhasználó megpróbál kommentelni egy nem létező CAFF fájlhoz. | Failure |
 | CAFF saját komment módosítás | Bejelentkezett felhasználó megpróbálja módosítani a saját kommentjét egy CAFF fájlnál. | Success |
+| Nem bejelentkezett CAFF saját komment módosítás | Nem bejelentkezett felhasználó megpróbálja módosítani a saját kommentjét egy CAFF fájlnál. | Failure |
 | Admin CAFF feltöltés | Bejelentkezett adminisztrátor megpróbál feltölteni egy új CAFF fájlt. | Success |
+| Nem bejelentkezett admin CAFF feltöltés | Nem bejelentkezett adminisztrátor megpróbál feltölteni egy új CAFF fájlt. | Failure |
 | Admin CAFF keresés | Bejelentkezett adminisztrátor megpróbál keresni a CAFF fájlok között. | Success |
-| Admin CAFF letöltés | Bejelentkezett adminisztrátor megpróbál letölteni egy CAFF fájlt. | Success |
-| Admin CAFF törlés| Bejelentkezett adminisztrátor megpróbál kitörölni egy CAFF fájlt. | Success |
-| Admin CAFF komment módosítás | Bejelentkezett adminisztrátor megpróbálja módosítani a saját kommentjét egy CAFF fájlnál. | Success |
-| Admin CAFF kommentelés | Bejelentkezett adminisztrátor megpróbál kommentelni egy CAFF fájlhoz. | Success |
+| Nem bejelentkezett admin CAFF keresés | Nem bejelentkezett adminisztrátor megpróbál keresni a CAFF fájlok között. | Failure |
+| Admin CAFF letöltés | Bejelentkezett adminisztrátor megpróbál letölteni egy létező CAFF fájlt. | Success |
+| Nem bejelentkezett admin CAFF letöltés | Nem bejelentkezett adminisztrátor megpróbál letölteni egy létező CAFF fájlt. | Failure |
+| Admin nem létező CAFF letöltés | Bejelentkezett adminisztrátor megpróbál letölteni egy nem létező CAFF fájlt. | Failure |
+| Admin CAFF törlés| Bejelentkezett adminisztrátor megpróbál kitörölni egy létező CAFF fájlt. | Success |
+| Felhasználó CAFF törlés | Bejelentkezett felhasználó megpróbál kitörölni egy létező CAFF fájlt. | Failure |
+| Nem bejelentkezett admin CAFF törlés | Nem bejelentkezett adminisztrátor megpróbál kitörölni egy létező CAFF fájlt. | Failure |
+| Admin nem létező CAFF törlés | Bejelentkezett adminisztrátor megpróbál kitörölni egy nem létező CAFF fájlt. | Failure |
+| Admin CAFF kommentelés | Bejelentkezett adminisztrátor megpróbál kommentelni egy létező CAFF fájlhoz. | Success |
+| Nem bejelentkezett admin CAFF kommentelés | Nem bejelentkezett adminisztrátor megpróbál kommentelni egy létező CAFF fájlhoz. | Failure |
+| Admin nem létező CAFF kommentelés | Bejelentkezett adminisztrátor megpróbál kommentelni egy nem létező CAFF fájlhoz. | Failure |
 | Admin CAFF saját komment módosítás | Bejelentkezett adminisztrátor megpróbálja módosítani a saját kommentjét egy CAFF fájlnál. | Success |
-| Admin CAFF komment módosítás | Bejelentkezett adminisztrátor megpróbál módosítani egy más által írt kommentet egy CAFF fájlnál. | Success |
+| Nem bejelentkezett admin CAFF saját komment módosítás | Nem bejelentkezett adminisztrátor megpróbálja módosítani a saját kommentjét egy CAFF fájlnál. | Failure |
+| Admin CAFF komment módosítás | Bejelentkezett adminisztrátor megpróbál módosítani egy más által írt létező kommentet egy CAFF fájlnál. | Success |
+| Felhasználó CAFF komment módosítás | Bejelentkezett felhasználó megpróbál módosítani egy más által írt létező kommentet egy CAFF fájlnál. | Failure |
+| Nem bejelentkezett admin CAFF komment módosítás | Nem bejelentkezett adminisztrátor megpróbál módosítani egy más által írt létező kommentet egy CAFF fájlnál. | Failure |
+| Admin CAFF nem létező komment módosítás | Bejelentkezett adminisztrátor megpróbál módosítani egy nem létező kommentet egy CAFF fájlnál. | Failure |
+| Admin nem létező CAFF komment módosítás | Bejelentkezett adminisztrátor megpróbál módosítani egy kommentet egy nem létező CAFF fájlnál. | Failure |
 | Admin CAFF komment törlés | Bejelentkezett adminisztrátor megpróbál törölni egy más által írt kommentet egy CAFF fájlnál. | Success |
-| Admin saját adatmódosítás | Adminisztrátor megpróbálja módosítani a saját adatait. | Success |
-| Admin adatmódosítás | Adminisztrátor megpróbálja módosítani egy felhasználó adatait. | Success |
-| Admin adattörlés | Adminisztrátor megpróbálja törölni egy felhasználó adatait. | Success |
-| Admin új felhasználó | Adminisztrátor megpróbál felvenni egy új felhasználót. | Success |
-| Admin napló lekérdezése | Adminisztrátor megpróbálja lekérdezni a naplózási adatokat. | Success |
+| Felhasználó CAFF komment törlés | Bejelentkezett felhasználó megpróbál törölni egy más által írt kommentet egy CAFF fájlnál. | Failure |
+| Nem bejelentkezett admin CAFF komment törlés | Nem bejelentkezett adminisztrátor megpróbál törölni egy más által írt kommentet egy CAFF fájlnál. | Failure |
+| Admin CAFF nem létező komment törlés | Bejelentkezett adminisztrátor megpróbál törölni egy más által írt nem létező kommentet egy CAFF fájlnál. | Failure |
+| Admin nem létező CAFF komment törlés | Bejelentkezett adminisztrátor megpróbál törölni egy más által írt kommentet egy nem létező CAFF fájlnál. | Failure |
+| Admin saját adatmódosítás | Bejelentkezett adminisztrátor megpróbálja módosítani a saját adatait. | Success |
+| Nem bejelentkezett admin saját adatmódosítás | Nem bejelentkezett adminisztrátor megpróbálja módosítani a saját adatait. | Failure |
+| Admin adatmódosítás | Bejelentkezett adminisztrátor megpróbálja módosítani egy felhasználó adatait. | Success |
+| Felhasználó adatmódosítás | Bejelentkezett felhasználó megpróbálja módosítani egy másik felhasználó adatait. | Failure |
+| Nem bejelentkezett admin adatmódosítás | Nem bejelentkezett adminisztrátor megpróbálja módosítani egy felhasználó adatait. | Failure |
+| Admin nem létező adatmódosítás | Bejelentkezett adminisztrátor megpróbálja módosítani egy nem létező felhasználó adatait. | Failure |
+| Admin adattörlés | Bejelentkezett adminisztrátor megpróbálja törölni egy felhasználó adatait. | Success |
+| Felhasználó adattörlés | Bejelentkezett felhasználó megpróbálja törölni egy másik felhasználó adatait. | Failure |
+| Nem bejelentkezett admin adattörlés | Nem bejelentkezett adminisztrátor megpróbálja törölni egy felhasználó adatait. | Failure |
+| Admin nem létező adattörlés | Bejelentkezett adminisztrátor megpróbálja törölni egy nem létező felhasználó adatait. | Failure |
+| Admin új felhasználó | Bejelentkezett adminisztrátor megpróbál felvenni egy új felhasználót. | Success |
+| Felhasználó új felhasználó | Bejelentkezett felhasználó megpróbál felvenni egy új felhasználót. | Failure |
+| Nem bejelentkezett admin új felhasználó | Nem bejelentkezett adminisztrátor megpróbál felvenni egy új felhasználót. | Failure |
+| Admin napló lekérdezése | Bejelentkezett adminisztrátor megpróbálja lekérdezni a naplózási adatokat. | Success |
+| Felhasználó napló lekérdezése | Bejelentkezett felhasználó megpróbálja lekérdezni a naplózási adatokat. | Failure |
+| Nem bejelentkezett admin napló lekérdezése | Nem bejelentkezett adminisztrátor megpróbálja lekérdezni a naplózási adatokat. | Failure |
+| Admin nem létező naplóbejegyzés lekérdezése | Bejelentkezett adminisztrátor megpróbál lekérdezni egy nem létező naplóbejegyzést. | Failure |
