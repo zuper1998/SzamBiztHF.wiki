@@ -10,13 +10,13 @@ Jelenleg kétféle szerepkörű felhasználó létezik: alapjogokkal rendelkező
 
 ### Felhasználó:
 
-A felhasználónak bejelentkezés után lehetősége van CAFF fájlok feltöltésére, azok keresésére, letöltésére, és kommentelésére. Ahhoz, hogy sikeresen be tudjon jelentkezni szüksége van egy felhasználói fiókra; ezt a regisztrációval tudja elérni. Továbbá bejelentkezés után lehetősége van saját adatainak módosítására is.
+A felhasználónak bejelentkezés után lehetősége van CAFF fájlok feltöltésére, azok keresésére, letöltésére, és kommentelésére. Ahhoz, hogy sikeresen be tudjon jelentkezni szüksége van egy felhasználói fiókra, ezt a regisztrációval tudja elérni. Továbbá bejelentkezés után lehetősége van saját adatainak módosítására is.
  
 ![user_user_case](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/UseCaseUser.drawio.png)
 
 ### Admin:
 
-Az admin felhasználó bejelentkezés után rendelkezik minden olyan jogkörrel, mint a felhasználó. Ezeken felül képes a regisztrált felhasználók adatainak módosítására és azoknak a törlésére, beleértve a mások által feltöltött CAFF fájlokat és kommenteket is melyeket tud módosítani is.
+Az admin felhasználó bejelentkezés után rendelkezik minden olyan jogkörrel, mint a felhasználó. Ezeken felül képes a regisztrált felhasználók adatainak módosítására és azoknak a törlésére, vagy akár újak felvételére is. Ezen kívül lehetősége van a naplózási fájlok megtekintésére és a CAFF fájlok és kommenteinek módosítására és törlésére is.
 
 ![admin_use_case](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/UseCaseAdmin.drawio.png)
 
@@ -30,7 +30,7 @@ A felhasználók csak saját adataikat tudják megtekinteni (CAFF fájlok megosz
 
 ### Integritás 
 
-A felhasználók csak saját adataikat és kommentjeiket tudják módosítani, kivétel az adminisztrátorok, akik más felhasználók adatait és kommentjeit is tudják módosítani.
+A felhasználók csak saját adataikat tudják módosítani, kivétel az adminisztrátorok, akik más felhasználók adatait és kommentjeit is tudják módosítani.
  
 ### Elérhetőség 
  
@@ -50,6 +50,15 @@ A felhasználók tevekénységét naplózza a rendszer. A naplóhoz az adminiszt
 
 ### Rendszer és környezete
 
+Az egyes védelmi komponensek tervezésekor, illetve a teljes rendszer megalkotásakor a STRIDE keretrendszer elemit és a korábbi megállapításainkat felhasználva a következő képpen készítettük fel a rendszert:
+
+* Spoofing: Autentikációs komponens csak akkor engedélyezi a tovább lépést ha megfelelő információkat szolgáltatnak a felhasználóknak magukról (amit csak ők tudnak).
+* Tampering: Hozzáférési komponens megakadályozza az olyan adat hozzáféréseket(módosítás) amelyekhez nincs joga a felhasználónak.
+* Repudiation: Naplózási komponens feladata minden felhasználói tevékenységet elmenteni így biztosan visszakövethető egy-egy esemény.
+* Information disclosure: Csak olyan információkat adunk ki a felhasználóknak amik csak rájuk vonatkoznak.
+* Denial of service: Autentikációs komponens gondoskodik róla hogy a felhasználók csak a saját jog körükben érhessenek el funkciókat
+* Elevation of privilige: Autentikációs komponens gondoskodik róla hogy csak a megfelelő autentikációs adatokkal legyenek elérhetők a szolgáltatások.
+
 A rendszerünk két fő belső komponensből áll, az egyik az adatbázis, ahol a perzisztensen tárolandó adatok foglalnak helyet (parse-olt CAFF-ok, user adatok, kommentek). A másik a webszerver, ami a felhasználói és admin kéréseket szolgál ki, megvalósítja az üzleti logikát, és kezeli az adatbázishoz fordulást. A rendszer környezetében továbbá megtalálhatóak a felhasználók és az adminisztrátorok, akik a megbízhatósági határon kívül helyezkednek el. Természetesen a működéshez a webszervernek fogadnia és válaszolnia kell a felhasználóknak (kétirányú kommunikáció) így fel kell legyen készülve a támadásokra.   
 
 ![rendszer kornyezet](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/kornyezetidiagram.drawio.png)
@@ -62,7 +71,7 @@ A rendszerünk két külső felhasználói android applikációja a működés s
 
 ## rendszer struktúra
 
-A CAFF menedzser rendszer baloldalon látható interface-eket biztosítja a felhasználók számára. A regisztrációs és bejelentkezési endpointok a felhasználói adatkezelési komponenssel állnak kapcsolatban, amely az adatbázissal kommunikál majd. Az adatbázissal történő kommunikáció során fontos, hogy a user adatokat megfelelő biztonsággal és konzisztenciával kezeljük, hiszen itt lesznek eltárolva a jelszavak és szerepek is. A CAFF kezelés esetében az egyes endpointok a CAFF kezelőbe futnak majd be, ami természetesen kapcsolatban áll a CAFF adatbázissal, és a logolási komponenssel is. Hasonlóan a kommentek estében. Az eléréshez továbbá szükség van az elérhetőség vizsgálatára így a kezelő komponensek kapcsolatban állnak a felhasználói kezelővel az adat integritás biztosítása érdekében.   
+A CAFF menedzser rendszer baloldalon látható interface-eket biztosítja a felhasználók számára. A regisztrációs és bejelentkezési endpointok a felhasználói adatkezelési komponenssel állnak kapcsolatban, amely az adatbázissal kommunikál majd. Az adatbázissal történő kommunikáció során fontos, hogy a user adatokat megfelelő biztonsággal és konzisztenciával kezeljük, hiszen itt lesznek eltárolva a jelszavak és szerepek is. A CAFF kezelés esetében az egyes endpointok a CAFF kezelőbe futnak majd be, ami természetesen kapcsolatban áll a CAFF adatbázissal, és a logolási komponenssel is. Hasonlóan a kommentek estében. Az eléréshez továbbá szükség van az elérhetőség vizsgálatára így a kezelő komponensek kapcsolatban állnak a felhasználói kezelővel az adat integritás biztosítása érdekében. Ezen felül minden endpoint ahol autentikáció szükséges kapcsolatban van az autentikációs komponenssel és a felhasználói adatok módosításával foglalkozó endpoint továbbá kapcsolatban van a hozzáférési komponensel is (a komponensek nem állnak egymással közvetlen kapcsolatban (autentikáció és repository) csak a controllerel)    
 
 ![architectureI](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/komponensDiagUMLKiterjesztes.drawio.png)
 
@@ -96,6 +105,14 @@ Adminként felhasználó törlés, illetve adatok módosítása a következő k�
 
 ![UpdateUser](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/Sequence%20Diagrams/user_call_editOrRemoveUser.drawio.png)
 
+Adminként továbbá lehetőség van a naplózási fájlok lekérésére (bejelentkezés után), ekkor az admin a controlleren keresztül egy egyszerű lekéréssel megkapja a kívánt listát 
+
+![AdmingetLog](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/admin_call_getLog.drawio.png)
+
+Adminisztrátornak lehetősége van még új felhasználót is a rendszerhez adni, ehhez bejelentkezés után egyszerűen meghívva a repository hozzáadással kapcsolatos függvényét van lehetősége.
+
+![AdminAddNewUser](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/Sequence%20Diagrams/user_call_addUser.drawio.png)
+
 A CAFF fájlok kezelésének folyamata mind módosítás (admin), hozzáadás, letöltés vagy törlés (admin) esetén. A felhasználók az eddigieknek megfelelően autentikálják magukat, és sikeres autentikáció után férnek hozzá a funkciókhoz. A funkció maga a CAFF repositoryhoz fordul az elvégezendő feladatokkal (ha hozzáfér, szükség esetén hozzárendeli az adott időt is.). Siker esetén az elvégzett folyamatok logolásra kerülnek.
 
 ![CAFFManagement](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/Sequence%20Diagrams/user_call_uploadAndDownloadv4.drawio.png)
@@ -103,10 +120,6 @@ A CAFF fájlok kezelésének folyamata mind módosítás (admin), hozzáadás, l
 Kommentelésnél - autentikáció után - ha létezik az adott CAFF, akkor a repository a kezelőn keresztül hozzáadja az adott kommentet az aktuális időponttal az adatbázishoz, majd logolás után visszatér. 
  
 ![Comment](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/Sequence%20Diagrams/user_call_commentv2.drawio.png)
-
-![AdmingetLog](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/admin_call_getLog.drawio.png)
-
-![AdminAddNewUser](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/Sequence%20Diagrams/user_call_addUser.drawio.png)
 
 # Tesztelési terv
 
