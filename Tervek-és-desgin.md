@@ -117,17 +117,13 @@ A leírásokban a "felhasználó" a nem adminisztrátor jogkörű felhasználók
 | Teszteset | Teszteset leírása | Elvárt kimenet |
 | ------------- | ------------- | ------------- |
 | Regisztráció létező adatokkal | Korábban regisztrált felhasználó megpróbál újra regisztrálni a korábbi adataival. | Failure |
-| Admin regisztráció létező adatokkal | Korábban regisztrált adminisztrátor megpróbál újra regisztrálni a korábbi adataival. | Failure |
 | Regisztrálatlan felhasználó bejelentkezés | Regisztrálatlan felhasználó megpróbál bejelentkezni. | Failure |
-| Admin regisztrálatlan bejelentkezés | Regisztrálatlan adminisztrátor megpróbál bejelentkezni. | Failure |
 | Regisztráció | Regisztrálatlan felhasználó megpróbál regisztrálni megfelelő formátumú adatokkal. | Success |
-| Admin regisztráció | Regisztrálatlan adminisztrátor megpróbál regisztrálni megfelelő formátumú adatokkal. | Success |
 | Nem megfelelő regisztráció | Regisztrálatlan felhasználó megpróbál regisztrálni nem megfelelő formátumú adatokkal (pl. jelszó erősségigényeknek nem tesz eleget). | Failure |
-| Admin nem megfelelő regisztráció | Regisztrálatlan adminisztrátor megpróbál regisztrálni nem megfelelő formátumú adatokkal (pl. jelszó erősségigényeknek nem tesz eleget). | Failure |
 | Bejelentkezés jó adatokkal | Regisztrált felhasználó a saját felhasználónevével és jelszavával próbál bejelentkezni. | Success |
-| Admin  bejelentkezés jó adatokkal | Regisztrált adminisztrátor a saját felhasználónevével és jelszavával próbál bejelentkezni. | Success |
+| Admin bejelentkezés jó adatokkal | Adminisztrátor a saját felhasználónevével és jelszavával próbál bejelentkezni. | Success |
 | Bejelentkezés rossz adatokkal | Regisztrált felhasználó rossz megadott adatokkal (pl. jelszó) próbál bejelentkezni. | Failure |
-| Admin bejelentkezés rossz adatokkal | Regisztrált adminisztrátor rossz megadott adatokkal (pl. jelszó) próbál bejelentkezni. | Failure |
+| Admin bejelentkezés rossz adatokkal | Adminisztrátor rossz megadott adatokkal (pl. jelszó) próbál bejelentkezni. | Failure |
 | Adatmódosítás | Bejelentkezett felhasználó megpróbálja módosítani a saját adatait. | Success |
 | Nem bejelentkezett adatmódosítás | Nem bejelentkezett felhasználó megpróbálja módosítani a saját adatait. | Failure |
 | CAFF feltöltés | Bejelentkezett felhasználó megpróbálja feltölteni egy új CAFF fájlt. | Success |
