@@ -38,11 +38,11 @@ A felhasználók időponttól és időkorláttól (kivétel hosszabb inaktivitá
  
 ### Autentikáció 
  
-A felhasználóknak a funkciók használata előtt kötelezően be kell jelentkeznie. Csak akkor tudja használatba venni a rendszer funkcióit, ha a megfelelő adatokat adta meg a bejelentkezéshez. Az első használat előtt szükséges egy felhasználói fiók létrehozása. 
+A felhasználóknak a funkciók használata előtt kötelezően be kell jelentkezniük. Csak akkor tudják használatba venni a rendszer funkcióit, ha sikeresen bejelentkeztek. Az első használat előtt szükséges egy felhasználói fiók létrehozása.
 
 ### Autorizáció
  
-A felhasználók csak azokat a funkciókat érhetik el, amelyet a saját szerepkörük megenged (felhasználó esetében lásd: Use case I). Az adminisztrátori szerepkör minden funkciót elérhetővé tesz. 
+A felhasználók csak azokat a funkciókat érhetik el, amelyet a saját szerepkörük megenged (felhasználó esetében lásd: felhasználó use-case). Az adminisztrátori szerepkör (lásd: admin use-case) minden funkciót elérhetővé tesz. 
 
 ### Auditálás 
 
@@ -52,14 +52,14 @@ A felhasználók tevekénységét naplózza a rendszer. A naplóhoz az adminiszt
 
 Az egyes védelmi komponensek tervezésekor, illetve a teljes rendszer megalkotásakor a STRIDE keretrendszer elemit és a korábbi megállapításainkat felhasználva a következő képpen készítettük fel a rendszert:
 
-* Spoofing: Autentikációs komponens csak akkor engedélyezi a tovább lépést ha megfelelő információkat szolgáltatnak a felhasználóknak magukról (amit csak ők tudnak).
-* Tampering: Hozzáférési komponens megakadályozza az olyan adat hozzáféréseket(módosítás) amelyekhez nincs joga a felhasználónak.
+* Spoofing: Autentikációs komponens csak akkor engedélyezi a továbblépést ha megfelelő információkat szolgáltatnak a felhasználók magukról (amit csak ők tudnak).
+* Tampering: Hozzáférési komponens megakadályozza az olyan adathozzáféréseket (pl. módosítás) amelyekhez nincs joga a felhasználónak.
 * Repudiation: Naplózási komponens feladata minden felhasználói tevékenységet elmenteni így biztosan visszakövethető egy-egy esemény.
 * Information disclosure: Csak olyan információkat adunk ki a felhasználóknak amik csak rájuk vonatkoznak.
-* Denial of service: Autentikációs komponens gondoskodik róla hogy a felhasználók csak a saját jog körükben érhessenek el funkciókat
-* Elevation of privilige: Autentikációs komponens gondoskodik róla hogy csak a megfelelő autentikációs adatokkal legyenek elérhetők a szolgáltatások.
+* Denial of service: Autentikációs komponens gondoskodik róla hogy a felhasználók csak a saját jogkörükben érhessenek el funkciókat.
+* Elevation of privilage: Autentikációs komponens gondoskodik róla hogy csak a megfelelő autentikációs adatokkal legyenek elérhetők a szolgáltatások.
 
-A rendszerünk két fő belső komponensből áll, az egyik az adatbázis, ahol a perzisztensen tárolandó adatok foglalnak helyet (parse-olt CAFF-ok, user adatok, kommentek). A másik a webszerver, ami a felhasználói és admin kéréseket szolgál ki, megvalósítja az üzleti logikát, és kezeli az adatbázishoz fordulást. A rendszer környezetében továbbá megtalálhatóak a felhasználók és az adminisztrátorok, akik a megbízhatósági határon kívül helyezkednek el. Természetesen a működéshez a webszervernek fogadnia és válaszolnia kell a felhasználóknak (kétirányú kommunikáció) így fel kell legyen készülve a támadásokra.   
+A rendszerünk két fő belső komponensből áll, az egyik az adatbázis, ahol a perzisztensen tárolandó adatok foglalnak helyet (parse-olt CAFF-ok, user adatok, kommentek, napló). A másik a webszerver, ami a felhasználói és admin kéréseket szolgál ki, megvalósítja az üzleti logikát, és kezeli az adatbázishoz fordulást. A rendszer környezetében továbbá megtalálhatóak, a kliensen keresztül, a felhasználók és az adminisztrátorok, akik a megbízhatósági határon kívül helyezkednek el. Természetesen a működéshez a webszervernek fogadnia kell a kéréseket és válaszolnia kell a felhasználóknak, (kétirányú kommunikáció) így felkészült kell legyen a támadásokkal szemben.   
 
 ![rendszer kornyezet](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/kornyezetidiagram.drawio.png)
 
