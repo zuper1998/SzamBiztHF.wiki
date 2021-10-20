@@ -107,3 +107,36 @@ Kommentelésnél - autentikáció után - ha létezik az adott CAFF, akkor a rep
 ![AdmingetLog](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/admin_call_getLog.drawio.png)
 
 ![AdminAddNewUser](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/Sequence%20Diagrams/user_call_addUser.drawio.png)
+
+# Tesztelési terv
+
+## Funkcionális tesztek
+
+| Teszteset | Teszteset leírása | Elvárt kimenet |
+| ------------- | ------------- | ------------- |
+| Regisztráció létező adatokkal | Korábban regisztrált felhasználó megpróbál újra regisztrálni a korábbi adataival. | Failure |
+| Regisztrálatlan felhasználó  | Regisztrálatlan felhasználó megpróbál bejelentkezni. | Failure |
+| Regisztráció | Regisztrálatlan felhasználó megpróbál regisztrálni megfelelő formátumú adatokkal. | Success |
+| Nem megfelelő regisztráció | Regisztrálatlan felhasználó megpróbál regisztrálni nem megfelelő formátumú adatokkal (pl. jelszó erősségigényeknek nem tesz eleget). | Success |
+| Bejelentkezés jó adatokkal | Regisztrált felhasználó a saját felhasználónevével és jelszavával próbál bejelentkezni. | Success |
+| Bejelentkezés rossz adatokkal | Regisztrált felhasználó rossz megadott adatokkal (pl. jelszó) próbál bejelentkezni. | Failure |
+| Adatmódosítás | Bejelentkezett felhasználó megpróbálja módosítani a saját adatait. | Success |
+| CAFF feltöltés | Bejelentkezett felhasználó megpróbálja feltölteni egy új CAFF fájlt. | Success |
+| CAFF keresés | Bejelentkezett felhasználó megpróbál keresni a CAFF fájlok között. | Success |
+| CAFF letöltés | Bejelentkezett felhasználó megpróbál letölteni egy CAFF fájlt. | Success |
+| CAFF kommentelés | Bejelentkezett felhasználó megpróbál kommentelni egy CAFF fájlhoz. | Success |
+| CAFF saját komment módosítás | Bejelentkezett felhasználó megpróbálja módosítani a saját kommentjét egy CAFF fájlnál. | Success |
+| Admin CAFF feltöltés | Bejelentkezett adminisztrátor megpróbál feltölteni egy új CAFF fájlt. | Success |
+| Admin CAFF keresés | Bejelentkezett adminisztrátor megpróbál keresni a CAFF fájlok között. | Success |
+| Admin CAFF letöltés | Bejelentkezett adminisztrátor megpróbál letölteni egy CAFF fájlt. | Success |
+| Admin CAFF törlés| Bejelentkezett adminisztrátor megpróbál kitörölni egy CAFF fájlt. | Success |
+| Admin CAFF komment módosítás | Bejelentkezett adminisztrátor megpróbálja módosítani a saját kommentjét egy CAFF fájlnál. | Success |
+| Admin CAFF kommentelés | Bejelentkezett adminisztrátor megpróbál kommentelni egy CAFF fájlhoz. | Success |
+| Admin CAFF saját komment módosítás | Bejelentkezett adminisztrátor megpróbálja módosítani a saját kommentjét egy CAFF fájlnál. | Success |
+| Admin CAFF komment módosítás | Bejelentkezett adminisztrátor megpróbál módosítani egy más által írt kommentet egy CAFF fájlnál. | Success |
+| Admin CAFF komment törlés | Bejelentkezett adminisztrátor megpróbál törölni egy más által írt kommentet egy CAFF fájlnál. | Success |
+| Admin saját adatmódosítás | Adminisztrátor megpróbálja módosítani a saját adatait. | Success |
+| Admin adatmódosítás | Adminisztrátor megpróbálja módosítani egy felhasználó adatait. | Success |
+| Admin adattörlés | Adminisztrátor megpróbálja törölni egy felhasználó adatait. | Success |
+| Admin új felhasználó | Adminisztrátor megpróbál felvenni egy új felhasználót. | Success |
+| Admin napló lekérdezése | Adminisztrátor megpróbálja lekérdezni a naplózási adatokat. | Success |
