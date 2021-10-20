@@ -10,13 +10,13 @@ Jelenleg kétféle szerepkörű felhasználó létezik: alapjogokkal rendelkező
 
 ### Felhasználó:
 
-A felhasználónak bejelentkezés után lehetősége van CAFF fájlok feltöltésére, azok keresésére, letöltésére, és kommentelésére. Ahhoz, hogy sikeresen be tudjon jelentkezni szüksége van egy felhasználói fiókra, ezt a regisztrációval tudja elérni. Továbbá bejelentkezés után lehetősége van saját adatainak módosítására is.
+A felhasználónak bejelentkezés után lehetősége van CAFF fájlok feltöltésére, letöltésére, keresésére és hozzájuk kommentelésre. Ahhoz, hogy sikeresen be tudjon jelentkezni szüksége van egy felhasználói fiókra, ezt a regisztrációval tudja elérni. Továbbá bejelentkezés után lehetősége van saját adatainak módosítására is.
  
 ![user_user_case](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/UseCaseUser.drawio.png)
 
 ### Admin:
 
-Az admin felhasználó bejelentkezés után rendelkezik minden olyan jogkörrel, mint a felhasználó. Ezeken felül képes a regisztrált felhasználók adatainak módosítására és azoknak a törlésére, vagy akár újak felvételére is. Ezen kívül lehetősége van a naplózási fájlok megtekintésére és a CAFF fájlok és kommenteinek módosítására és törlésére is.
+Az admin felhasználó bejelentkezés után rendelkezik minden olyan jogkörrel, mint a felhasználó. Ezeken felül képes a regisztrált felhasználók adatainak módosítására és azoknak a törlésére, vagy akár új felhasználók felvételére is. Az adminisztrátor tudja módosítani és törölni a mások által feltöltött CAFF fájlokat, illetve mások kommentjeit. Továbbá lehetősége van a naplózási fájlok megtekintésére.
 
 ![admin_use_case](https://github.com/zuper1998/SzamBiztHF/blob/main/plans/UseCaseAdmin.drawio.png)
 
