@@ -4,14 +4,14 @@ Statikus teszteléshez SonarCloud-ot, illetve fejlesztés közben SonarLint-et h
  
 ## SonarCloud
 
-# Felépítés
+### Felépítés
 
 A tesztelés során a sonarcloud cloud alapú statikus tesztelést használtuk a folyamatos ellenőrzéshez. A rendszer működésileg egyszerű: 
 1. A kódot feltöltjük github-ra. 
 2. Github Action futása közben meghívja a build.gradle-ben definiált komponenseket és ezzel magát az alkalmazást is fordítja.
 3. A Gradle-ből sonarcloudra érkezik a kérés hogy ellenőrizze a kódot mely eredménye perceken belül látható is lesz. 
 
-# Tapasztalatok:
+### Tapasztalatok:
 
 Először csak a backend-et teszteltük, ahol egy-két biztonsgái hibát talált a kódban, továbbá több kisebb issue-t és több "code smell"-t. A backend-re vonatkozó első security hiba könnyen javításra került, a második viszont egy false alarm volt, és rövid vizsgálat után megállapítottuk ennek kilétét. A probléma a szerver SecurityConfig-jában a csrf (cross-site-request-forgery) protection kikapcsolása volt. Ez akkor lehet probléma ha a van olyan endpoint ahol lehetőség van a szerver állapotát változtatni. Ez valóban okozhat problémát, viszont a backend úgy lett elkészítve hogy minden endpoint szabadon hívható kivétel ahol megköveteljük az autentikációt (így könnyebb az adott szerepeket funkciókhoz rendelni). Ilyen autentikációt nem megkövetelő cím csak a regisztráció és a bejelentkezés, amely mivel pont a fiók management első lépései így nem okoznak problémát (később jwt tokent használtunk azonosításra).
 
